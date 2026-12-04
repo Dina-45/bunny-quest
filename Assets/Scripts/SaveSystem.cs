@@ -41,8 +41,13 @@ public static class SaveSystem
         if (data.unlocked == null) data.unlocked = new System.Collections.Generic.List<int>();
         if (!data.unlocked.Contains(1)) data.unlocked.Add(1);
         data.musicVol = Mathf.Clamp01(data.musicVol);
-        if (data.version < 2) { data.sfxVol = 1f; data.version = 2; }
+
+        // старые сохранения: version 1 не знал про sfxVol, version 2 — про язык
+        if (data.version < 2) data.sfxVol = 1f;
         data.sfxVol = Mathf.Clamp01(data.sfxVol);
+        if (data.language != Loc.Kazakh && data.language != Loc.Russian && data.language != Loc.English)
+            data.language = Loc.SystemDefault();
+        data.version = 3;
     }
 
     public static void Save()
@@ -60,9 +65,13 @@ public static class SaveSystem
 
     public static void ResetProgress()
     {
-        float vol = Data.musicVol;
+        // настройки (громкость, язык) не сбрасываем, только прогресс
+        float music = Data.musicVol, sfx = Data.sfxVol;
+        string lang = Data.language;
         data = new SaveData();
-        data.musicVol = vol;
+        data.musicVol = music;
+        data.sfxVol = sfx;
+        data.language = lang;
         Save();
     }
 

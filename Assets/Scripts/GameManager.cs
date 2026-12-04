@@ -20,6 +20,9 @@ public class GameManager : MonoBehaviour
         if (level == null) Debug.LogError("GameManager: assign LevelData", this);
     }
 
+    void OnEnable()  { Loc.Changed += UpdateText; }
+    void OnDisable() { Loc.Changed -= UpdateText; }
+
     void Start() { UpdateText(); }
 
     public void AddCoin()
@@ -32,6 +35,6 @@ public class GameManager : MonoBehaviour
     void UpdateText()
     {
         if (coinText == null) return;
-        coinText.text = "Coins: " + coins + " / " + totalCoins;
+        coinText.text = Loc.Format("coins", coins, totalCoins);
     }
 }

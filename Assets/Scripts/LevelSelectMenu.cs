@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-
+// Окно выбора уровня. Открытые/закрытые уровни берутся из save.json, сцена — из LevelData.
 public class LevelSelectMenu : MonoBehaviour
 {
     [System.Serializable]
@@ -51,6 +51,6 @@ public class LevelSelectMenu : MonoBehaviour
             e.button.onClick.AddListener(() => SceneManager.LoadScene(scene));
         }
 
-        if (bestScoreText != null) bestScoreText.text = "Best: " + d.bestScore;
+        if (bestScoreText != null) bestScoreText.text = Loc.Format("best", d.bestScore);
     }
 }

@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b61112d4fed4741de9c2ba045042793c, type: 3}
+  m_Name: Localization
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationTable
+  font: {fileID: 11400000, guid: 2d92541a85c5e40389f3ca35aa45785b, type: 2}
+  entries:
+  - key: play
+    en: PLAY
+    ru: "\u0418\u0413\u0420\u0410\u0422\u042C"
+    kk: "\u041E\u0419\u041D\u0410\u0423"
+  - key: quit
+    en: QUIT
+    ru: "\u0412\u042B\u0425\u041E\u0414"
+    kk: "\u0428\u042B\u0492\u0423"
+  - key: settings
+    en: SETTINGS
+    ru: "\u041D\u0410\u0421\u0422\u0420\u041E\u0419\u041A\u0418"
+    kk: "\u0411\u0410\u041F\u0422\u0410\u0423\u041B\u0410\u0420"
+  - key: music
+    en: Music
+    ru: "\u041C\u0443\u0437\u044B\u043A\u0430"
+    kk: "\u041C\u0443\u0437\u044B\u043A\u0430"
+  - key: sounds
+    en: Sounds
+    ru: "\u0417\u0432\u0443\u043A\u0438"
+    kk: "\u0414\u044B\u0431\u044B\u0441\u0442\u0430\u0440"
+  - key: language
+    en: Language
+    ru: "\u042F\u0437\u044B\u043A"
+    kk: "\u0422\u0456\u043B"
+  - key: reset_progress
+    en: RESET PROGRESS
+    ru: "\u0421\u0411\u0420\u041E\u0421\u0418\u0422\u042C \u041F\u0420\u041E\u0413\u0420\u0415\u0421\u0421"
+    kk: "\u041F\u0420\u041E\u0413\u0420\u0415\u0421\u0422\u0406 \u04E8\u0428\u0406\u0420\u0423"
+  - key: reset_confirm
+    en: Reset all progress?
+    ru: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0432\u0435\u0441\u044C \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0441?"
+    kk: "\u0411\u0430\u0440\u043B\u044B\u049B \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0442\u0456 \u04E9\u0448\u0456\u0440\u0443 \u043A\u0435\u0440\u0435\u043A \u043F\u0435?"
+  - key: yes
+    en: YES
+    ru: "\u0414\u0410"
+    kk: "\u0418\u04D8"
+  - key: no
+    en: NO
+    ru: "\u041D\u0415\u0422"
+    kk: "\u0416\u041E\u049A"
+  - key: select_level
+    en: SELECT LEVEL
+    ru: "\u0412\u042B\u0411\u0415\u0420\u0418 \u0423\u0420\u041E\u0412\u0415\u041D\u042C"
+    kk: "\u0414\u0415\u04A2\u0413\u0415\u0419\u0414\u0406 \u0422\u0410\u04A2\u0414\u0410"
+  - key: best
+    en: 'Best: {0}'
+    ru: "\u0420\u0435\u043A\u043E\u0440\u0434: {0}"
+    kk: "\u0420\u0435\u043A\u043E\u0440\u0434: {0}"
+  - key: level
+    en: LEVEL {0}
+    ru: "\u0423\u0420\u041E\u0412\u0415\u041D\u042C {0}"
+    kk: "{0}-\u0414\u0415\u04A2\u0413\u0415\u0419"
+  - key: boss
+    en: BOSS
+    ru: "\u0411\u041E\u0421\u0421"
+    kk: "\u0411\u041E\u0421\u0421"
+  - key: coins
+    en: 'Coins: {0} / {1}'
+    ru: "\u041C\u043E\u043D\u0435\u0442\u044B: {0} / {1}"
+    kk: "\u0422\u0438\u044B\u043D\u0434\u0430\u0440: {0} / {1}"
+  - key: paused
+    en: PAUSED
+    ru: "\u041F\u0410\u0423\u0417\u0410"
+    kk: "\u04AE\u0417\u0406\u041B\u0406\u0421"
+  - key: resume
+    en: RESUME
+    ru: "\u041F\u0420\u041E\u0414\u041E\u041B\u0416\u0418\u0422\u042C"
+    kk: "\u0416\u0410\u041B\u0492\u0410\u0421\u0422\u042B\u0420\u0423"
+  - key: restart
+    en: RESTART
+    ru: "\u0417\u0410\u041D\u041E\u0412\u041E"
+    kk: "\u049A\u0410\u0419\u0422\u0410 \u0411\u0410\u0421\u0422\u0410\u0423"
+  - key: menu
+    en: MENU
+    ru: "\u041C\u0415\u041D\u042E"
+    kk: "\u041C\u04D8\u0417\u0406\u0420"
+  - key: you_win
+    en: YOU WIN!
+    ru: "\u041F\u041E\u0411\u0415\u0414\u0410!"
+    kk: "\u0416\u0415\u04A2\u0406\u0421!"
+  - key: fire
+    en: FIRE
+    ru: "\u041E\u0413\u041E\u041D\u042C"
+    kk: "\u0410\u0422\u0423"
+  - key: jump
+    en: JUMP
+    ru: "\u041F\u0420\u042B\u0416\u041E\u041A"
+    kk: "\u0421\u0415\u041A\u0406\u0420\u0423"

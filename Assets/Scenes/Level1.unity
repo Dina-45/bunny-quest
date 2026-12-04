@@ -5107,6 +5107,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3118395161982035863, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
       insertIndex: -1
       addedObject: {fileID: 946638711895284346}
+    - targetCorrespondingSourceObject: {fileID: 8512667813317320670, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 946638711895284348}
   m_SourcePrefab: {fileID: 100100000, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
 --- !u!1 &946638711895284345 stripped
 GameObject:
@@ -5125,6 +5128,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0af4ffa601997409088b6ea03e6f0773, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIClickSounds
+--- !u!1 &946638711895284347 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8512667813317320670, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
+  m_PrefabInstance: {fileID: 946638711895284344}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &946638711895284348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946638711895284347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96cc6265ea9394224ad96d59fa12d85a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: level
+  arg: 1
 --- !u!1001 &5526739016751775939
 PrefabInstance:
   m_ObjectHideFlags: 0
