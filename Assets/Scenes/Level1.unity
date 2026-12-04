@@ -1314,6 +1314,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &407129940 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9134341095374682875, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
+  m_PrefabInstance: {fileID: 946638711895284344}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &444984543
 GameObject:
   m_ObjectHideFlags: 0
@@ -3320,12 +3325,26 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1487484438317047109, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
   m_PrefabInstance: {fileID: 946638711895284344}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 407129940}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &999996911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 407129940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96cc6265ea9394224ad96d59fa12d85a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: 
+  arg: 
 --- !u!1 &1115907803
 GameObject:
   m_ObjectHideFlags: 0
@@ -4025,7 +4044,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4962495033844633003, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
   m_PrefabInstance: {fileID: 946638711895284344}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1740479185}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
@@ -4427,6 +4446,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1740479185 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4525564583000340568, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
+  m_PrefabInstance: {fileID: 946638711895284344}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1740479188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1740479185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96cc6265ea9394224ad96d59fa12d85a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: 
+  arg: 
 --- !u!1 &1781861939 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8598882930533373595, guid: 62503f0944c9b41f99466923d1f816c9, type: 3}
@@ -5010,6 +5048,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1487484438317047109, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
+      propertyPath: m_TextWrappingMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3118395161982035863, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
       propertyPath: m_Name
       value: HUD
@@ -5094,6 +5136,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4962495033844633003, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
+      propertyPath: m_TextWrappingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -5110,6 +5156,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8512667813317320670, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
       insertIndex: -1
       addedObject: {fileID: 946638711895284348}
+    - targetCorrespondingSourceObject: {fileID: 4525564583000340568, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1740479188}
+    - targetCorrespondingSourceObject: {fileID: 9134341095374682875, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 999996911}
   m_SourcePrefab: {fileID: 100100000, guid: d84f57938f8ed488393d2b68e192b568, type: 3}
 --- !u!1 &946638711895284345 stripped
 GameObject:
