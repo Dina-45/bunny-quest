@@ -8,11 +8,16 @@ public class Fireball : MonoBehaviour
     public float lifetime;
     public LayerMask groundMask;
 
-    void Start() { Destroy(gameObject, lifetime); }
+    float age;
+
+    void OnEnable() { age = 0f; }                 // объект из пула: время жизни заново
 
     void Update()
     {
         transform.Translate(direction * speed * Time.deltaTime, Space.World);
+
+        age += Time.deltaTime;
+        if (age >= lifetime) PoolManager.Release(gameObject);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -20,11 +25,11 @@ public class Fireball : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             if (other.TryGetComponent(out Health h)) h.TakeDamage(damage);
-            Destroy(gameObject);
+            PoolManager.Release(gameObject);
             return;
         }
 
         if (((1 << other.gameObject.layer) & groundMask) != 0)
-            Destroy(gameObject);
+            PoolManager.Release(gameObject);
     }
 }

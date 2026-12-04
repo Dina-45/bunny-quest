@@ -6,6 +6,9 @@ public class JuiceSettings : ScriptableObject
     [Header("Before / after switch")]
     public bool effectsOn = true;
 
+    [Header("Performance (Profiler before / after)")]
+    public bool usePooling = true;       // выкл = старый Instantiate/Destroy, для сравнения в Profiler
+
     [Header("Particles")]
     public FxEntry[] particles;
 
@@ -22,7 +25,7 @@ public class JuiceSettings : ScriptableObject
     public float bigShakeTime = 0.25f;
 
     [Header("Landing dust")]
-    public float landMinSpeed = 4f;     
+    public float landMinSpeed = 4f;      // пыль только после настоящего падения, а не на каждом шаге
 
     [System.Serializable]
     public class FxEntry

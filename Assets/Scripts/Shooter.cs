@@ -5,7 +5,6 @@ public class Shooter : MonoBehaviour
     public PlayerStats stats;
     public GameObject bulletPrefab;
 
-
     float nextFireTime;
     SpriteRenderer sr;
 
@@ -22,7 +21,7 @@ public class Shooter : MonoBehaviour
         float dir = sr.flipX ? -1f : 1f;
         Vector3 pos = transform.position + new Vector3(dir * stats.spawnOffset, 0f, 0f);
 
-        GameObject b = Instantiate(bulletPrefab, pos, Quaternion.identity);
+        GameObject b = PoolManager.Get(bulletPrefab, pos, Quaternion.identity);
         Bullet bullet = b.GetComponent<Bullet>();
         bullet.direction = dir;
         bullet.speed = stats.bulletSpeed;

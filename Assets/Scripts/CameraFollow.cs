@@ -12,7 +12,7 @@ public class CameraFollow : MonoBehaviour
     static CameraFollow current;
 
     float startY;
-    Vector3 followPos;        // где камера была бы без тряски
+    Vector3 followPos;        
     float shakeTime, shakeDuration, shakeStrength;
 
     void Awake() { current = this; }
@@ -26,7 +26,6 @@ public class CameraFollow : MonoBehaviour
     public static void Shake(float strength, float duration)
     {
         if (current == null) return;
-        // более сильная тряска не перебивается более слабой
         if (strength >= current.shakeStrength || current.shakeTime <= 0f)
         {
             current.shakeStrength = strength;
@@ -50,8 +49,8 @@ public class CameraFollow : MonoBehaviour
         Vector3 offset = Vector3.zero;
         if (shakeTime > 0f)
         {
-            shakeTime -= Time.unscaledDeltaTime;            // трясёт и во время hit stop
-            float k = Mathf.Clamp01(shakeTime / shakeDuration);   // затухает к концу
+            shakeTime -= Time.unscaledDeltaTime;      
+            float k = Mathf.Clamp01(shakeTime / shakeDuration);   
             offset = (Vector3)(Random.insideUnitCircle * shakeStrength * k);
         }
 

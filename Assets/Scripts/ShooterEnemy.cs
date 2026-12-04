@@ -10,7 +10,6 @@ public class ShooterEnemy : EnemyBase
 
     public GameObject fireballPrefab;
 
-
     Vector3 start;
     float timer;
 
@@ -91,7 +90,7 @@ public class ShooterEnemy : EnemyBase
     {
         Vector2 dir = (player.position - transform.position).normalized;
         Vector3 spawn = transform.position + (Vector3)(dir * stats.fireballSpawnOffset);
-        GameObject f = Instantiate(fireballPrefab, spawn, Quaternion.identity);
+        GameObject f = PoolManager.Get(fireballPrefab, spawn, Quaternion.identity);
         f.transform.right = dir;
 
         Fireball fb = f.GetComponent<Fireball>();

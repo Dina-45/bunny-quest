@@ -1,8 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// Белая вспышка при ударе через Shader Graph (_FlashAmount).
-// MaterialPropertyBlock: значение меняется на этом объекте, без нового материала на каждый удар.
 [RequireComponent(typeof(SpriteRenderer))]
 public class HitFlash : MonoBehaviour
 {
@@ -27,9 +25,9 @@ public class HitFlash : MonoBehaviour
 
     IEnumerator FlashRoutine(float time)
     {
-        for (float t = 0f; t < time; t += Time.unscaledDeltaTime)   // работает и во время hit stop
+        for (float t = 0f; t < time; t += Time.unscaledDeltaTime)   
         {
-            Set(1f - t / time);        // сразу белый, потом плавно обратно
+            Set(1f - t / time);      
             yield return null;
         }
         Set(0f);
@@ -38,13 +36,13 @@ public class HitFlash : MonoBehaviour
 
     void Set(float amount)
     {
-        sr.GetPropertyBlock(mpb);      // сохраняем то, что уже передал SpriteRenderer (картинку)
+        sr.GetPropertyBlock(mpb);     
         mpb.SetFloat(FlashId, amount);
         sr.SetPropertyBlock(mpb);
     }
 
     void OnDisable()
     {
-        if (sr != null && mpb != null) Set(0f);   // не оставлять объект белым
+        if (sr != null && mpb != null) Set(0f);  
     }
 }

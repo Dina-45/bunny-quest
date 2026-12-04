@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,7 +9,7 @@ public class BossController : MonoBehaviour
     public Slider hpBar;
     public GameObject fireballPrefab, warningPrefab;
     public Transform player;
-    public LayerMask groundMask;
+    public LayerMask groundMask;   // слой земли: на него «ложатся» предупреждения
 
     int hp;
     bool phase2, dead;
@@ -50,7 +49,7 @@ public class BossController : MonoBehaviour
         SoundManager.Play(Sfx.Hit);
         FxManager.SmallShake();
         FxManager.HitStop();
-        if (hitFlash != null) hitFlash.Flash();
+        if (hitFlash != null) hitFlash.Flash();   // белая вспышка через Shader Graph
 
         if (!phase2 && hp <= Mathf.FloorToInt(stats.maxHp * stats.phase2HealthFraction))
         {
@@ -103,7 +102,7 @@ public class BossController : MonoBehaviour
         if (fb == null)
         {
             Debug.LogError("Fireball prefab is missing Fireball script.");
-            Destroy(f);
+            PoolManager.Release(f);
             return;
         }
 
@@ -126,7 +125,7 @@ public class BossController : MonoBehaviour
         {
             float a = (baseAngle + (i - (count - 1) / 2f) * step) * Mathf.Deg2Rad;
 
-            GameObject f = Instantiate(fireballPrefab, transform.position, Quaternion.identity);
+            GameObject f = PoolManager.Get(fireballPrefab, transform.position, Quaternion.identity);
 
             SetupFireball(f, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), fireSpeed);
         }
@@ -145,12 +144,7 @@ public class BossController : MonoBehaviour
         {
             xs[i] = player.position.x + (i - (columns - 1) / 2f) * stats.rainColumnSpacing;
 
-            warns[i] = Instantiate(
-                warningPrefab,
-                new Vector3(xs[i], player.position.y, 0),
-                Quaternion.identity
-            );
-
+            warns[i] = PoolManager.Get(warningPrefab, new Vector3(xs[i], player.position.y, 0), Quaternion.identity);
             PlaceOnGround(warns[i], xs[i]);
         }
 
@@ -161,11 +155,11 @@ public class BossController : MonoBehaviour
         for (int i = 0; i < columns; i++)
         {
             if (warns[i] != null)
-                Destroy(warns[i]);
+                PoolManager.Release(warns[i]);
 
             if (dead) yield break;
 
-            GameObject f = Instantiate(
+            GameObject f = PoolManager.Get(
                 fireballPrefab,
                 new Vector3(xs[i], stats.arenaTopY, 0),
                 Quaternion.identity
@@ -175,20 +169,13 @@ public class BossController : MonoBehaviour
         }
     }
 
+    // Ставит предупреждение на землю под колонкой: луч сверху вниз до слоя Ground.
+    // У картинки Warning pivot внизу, поэтому её низ ставится прямо на точку попадания.
     void PlaceOnGround(GameObject warn, float x)
     {
         Vector2 from = new Vector2(x, stats.arenaTopY);
-
-        RaycastHit2D hit = Physics2D.Raycast(
-            from,
-            Vector2.down,
-            Mathf.Infinity,
-            groundMask
-        );
-
-        if (hit.collider == null) return;
-
-        Debug.Log("Warning ground: " + hit.collider.name + " y = " + hit.point.y);
+        RaycastHit2D hit = Physics2D.Raycast(from, Vector2.down, Mathf.Infinity, groundMask);
+        if (hit.collider == null) return;           // нет земли — оставляем на высоте игрока
 
         warn.transform.position = new Vector3(x, hit.point.y, 0f);
     }
