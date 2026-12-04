@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: JuiceSettings
   m_EditorClassIdentifier: Assembly-CSharp::JuiceSettings
   effectsOn: 1
+  usePooling: 0
   particles:
   - id: 0
     prefab: {fileID: 3034930191868114114, guid: f8901032969f4491bb4f3b361807e6c4, type: 3}
