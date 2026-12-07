@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 
 public class LevelExit : MonoBehaviour
 {
-
     bool isExiting;
 
     void OnTriggerEnter2D(Collider2D other)
@@ -17,8 +16,8 @@ public class LevelExit : MonoBehaviour
         {
             isExiting = true;
             int unlocks = gm.level != null ? gm.level.unlocksLevel : 0;
-            ProgressTracker.CompleteLevel(unlocks);
-            FxManager.Spawn(Fx.Win, other.transform.position + Vector3.up);   
+            ProgressTracker.CompleteLevel(unlocks);   
+            FxManager.Spawn(Fx.Win, other.transform.position + Vector3.up);
             StartCoroutine(WinAndLoadNextLevel());
         }
     }
@@ -27,7 +26,12 @@ public class LevelExit : MonoBehaviour
     {
         yield return new WaitForSeconds(SoundManager.Play(Sfx.Win));
 
-        LevelData level = GameManager.Instance.level;
+        AdsManager.ShowInterstitialBetweenLevels(LoadNext);
+    }
+
+    void LoadNext()
+    {
+        LevelData level = GameManager.Instance != null ? GameManager.Instance.level : null;
         if (level != null && !string.IsNullOrEmpty(level.nextSceneName))
             SceneManager.LoadScene(level.nextSceneName);
         else

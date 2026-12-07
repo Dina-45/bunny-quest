@@ -3,14 +3,12 @@ using UnityEditor;
 using UnityEngine;
 using TMPro;
 
-// Меню BunnyQuest → Fill Localization: создаёт/заполняет Assets/Resources/Localization.asset.
-// Таблицу потом можно править прямо в Inspector.
+
 public static class LocalizationFiller
 {
     const string Path = "Assets/Resources/Localization.asset";
     const string FontPath = "Assets/Fonts/NotoSans-Bold SDF.asset";
 
-    // key, en, ru, kk
     static readonly string[,] Rows =
     {
         { "play",           "PLAY",                "ИГРАТЬ",                  "ОЙНАУ" },
@@ -36,6 +34,8 @@ public static class LocalizationFiller
         { "you_win",        "YOU WIN!",            "ПОБЕДА!",                 "ЖЕҢІС!" },
         { "fire",           "FIRE",                "ОГОНЬ",                   "АТУ" },
         { "jump",           "JUMP",                "ПРЫЖОК",                  "СЕКІРУ" },
+        { "watch_ad",       "Ad: +1 life",         "Реклама: +1 жизнь",       "Жарнама: +1 өмір" },
+        { "privacy",        "Privacy policy",      "Конфиденциальность",      "Құпиялылық саясаты" },
     };
 
     [MenuItem("BunnyQuest/Fill Localization")]

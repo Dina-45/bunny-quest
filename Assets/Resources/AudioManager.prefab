@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7922921287835433470}
   - component: {fileID: 6115412931228163790}
   - component: {fileID: 5104345310768422735}
+  - component: {fileID: 5155128367685604192}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -80,3 +81,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FxManager
   settings: {fileID: 11400000, guid: 731bb02a512704547bdaa8497eca9854, type: 2}
+--- !u!114 &5155128367685604192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563441141143640852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11f3c74840cb94e5db15b24c28ebf729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdsManager
+  interstitialMinInterval: 180
+  rewardedHeal: 1
+  bannerScenes:
+  - MainMenu
+  - Win

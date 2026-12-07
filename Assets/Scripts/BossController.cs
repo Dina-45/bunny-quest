@@ -9,7 +9,7 @@ public class BossController : MonoBehaviour
     public Slider hpBar;
     public GameObject fireballPrefab, warningPrefab;
     public Transform player;
-    public LayerMask groundMask;   // слой земли: на него «ложатся» предупреждения
+    public LayerMask groundMask;  
 
     int hp;
     bool phase2, dead;
@@ -202,8 +202,8 @@ public class BossController : MonoBehaviour
         string next = lvl != null ? lvl.nextSceneName : "";
 
         if (!string.IsNullOrEmpty(next))
-            SceneManager.LoadScene(next);
+            AdsManager.ShowInterstitialBetweenLevels(() => SceneManager.LoadScene(next));
         else
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            AdsManager.ShowInterstitialBetweenLevels(() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1));
     }
 }
