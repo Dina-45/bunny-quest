@@ -62,3 +62,9 @@ I lead, the AI helps. AI chat used: Claude. I test everything in Unity and on my
 - 2026-12-05  Main menu PLAY / QUIT, settings title and reset button now use empty button images with localized TMP text. Kept the BUNNY QUEST logo as an image: it is the game name, a brand, so it stays the same in all languages.
 - 2026-12-05  The new pause panel existed only in Level1 as scene additions, so Level2 and Level3 kept the old one. Applied the HUD overrides to the prefab and deleted the old pause objects in each level. Level3 keeps its own HpText, CarrotIcon and the boss Slider; the level number is an Arg override per scene (1, 2, 3).
 - 2026-12-07  Win and level select now use localized text. YOU WIN looked stretched because the ribbon image had scale 3.4 x 1.3, which also stretched the text inside; set scale to 1 and used width/height. Kept the BUNNY QUEST logo as an image because it is the game name.
+## Release sprint — AdMob
+- AdMob uses Google test IDs only (iOS + Android), never real ad units.
+- Banner only in MainMenu and Win scenes; destroyed when a level loads.
+- Interstitial only between levels (LevelExit and boss death), at least 180 s apart; the next scene loads on close or on fail, so the game never gets stuck.
+- Rewarded "+1 life" in the pause menu: the heal is given only in the reward callback, not on close. Button is disabled when HP is full or no ad is loaded.
+- Privacy policy (en/ru/kk) hosted on GitHub Pages: https://dina-45.github.io/bunny-quest/privacy.html, opened from Settings.
